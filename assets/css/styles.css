@@ -823,6 +823,90 @@ h1 {
   text-underline-offset: 0.2em;
 }
 
+/* Favorite books */
+.books-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  counter-reset: book;
+}
+
+.book-item {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.35rem 0.9rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--line);
+  counter-increment: book;
+}
+
+.book-item::before {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  padding-top: 0.25rem;
+  color: var(--accent);
+  content: counter(book, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+}
+
+.book-main {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.book-main h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.38rem);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
+}
+
+.book-main h3 a {
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.book-main h3 a:hover {
+  color: var(--accent);
+}
+
+.book-author {
+  margin: 0.25rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.book-links {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  grid-row: 2;
+  gap: 0.4rem 1.1rem;
+  margin: 0.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book-links a {
+  color: var(--accent);
+  border-bottom: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 160ms ease;
+}
+
+.book-links a:hover {
+  border-color: var(--accent);
+}
+
 /* Interests */
 .interest-list {
   display: grid;

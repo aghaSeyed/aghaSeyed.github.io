@@ -74,6 +74,16 @@ In `index.html`, find `#writing` and copy the `<article class="writing-item">` b
 
 Add new articles at the top of `.writing-list`.
 
+## Adding a favorite book
+
+In `index.html`, find `#books` and copy one `<li class="book-item">` block. Update:
+
+- the book title and its official book page link
+- the author names
+- the publisher/extra links in `.book-links`
+
+Keep publisher names and book titles linked to official pages, and verify every link before committing.
+
 ## Deploying to GitHub Pages
 
 1. Create a GitHub repository named `aghaSeyed.github.io` (or use another repository name if you prefer a project site).
