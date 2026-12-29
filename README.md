@@ -37,7 +37,7 @@ Edit `index.html`:
 - **Introduction and About:** the hero lede and `#about` section.
 - **Contact links:** `mailto:` links, GitHub, LinkedIn, Medium, and the contact section.
 - **Location:** the hero eyebrow and JSON-LD address.
-- **Canonical and Open Graph URLs:** update `https://aghaseyed.github.io/` if you use a custom domain or a project-page URL.
+- **Canonical and Open Graph URLs:** the site uses `https://mehdiseta.tech/`; update these if the domain changes.
 - **CV:** replace `assets/Mehdi_Setayande_Resume.pdf`. The current file is the resume supplied for this site and may not include every recent update.
 - **Social preview image:** replace `assets/og-image.png` with a 1200 × 630 PNG if you change the hero text or branding.
 
@@ -94,18 +94,32 @@ Add new articles at the top of `.writing-list`.
 For a user site repository named `aghaSeyed.github.io`, the site will be available at:
 
 ```text
-https://aghaseyed.github.io/
+https://mehdiseta.tech/
 ```
+
+GitHub also keeps the default URL `https://aghaseyed.github.io/` pointing at the site when the custom domain is configured. The `CNAME` file in the repository root contains `mehdiseta.tech`.
 
 If you use a project repository instead, update the canonical URL and Open Graph URLs in `index.html` to include the repository path.
 
-## Configuring a custom domain
+## Custom domain: `mehdiseta.tech`
 
-1. In **Settings → Pages → Custom domain**, enter your domain and save.
-2. Add the DNS records requested by GitHub:
-   - `CNAME` record for `www` pointing to `aghaSeyed.github.io`
-   - `A`/`AAAA` records for the apex domain if required by your DNS provider
-3. GitHub creates a `CNAME` file in the repository root. Keep it committed.
-4. Enable **Enforce HTTPS** once the certificate is ready.
+The repository contains a `CNAME` file with `mehdiseta.tech`.
 
-Also update the canonical URL, Open Graph URLs, and `robots.txt` if you move to a custom domain.
+1. In **Settings → Pages → Custom domain**, enter `mehdiseta.tech` and save if it is not already set.
+2. In the DNS provider (Cloudflare for this domain), add these records with **Proxy status: DNS only** (grey cloud, not proxied):
+   - Four `A` records for `@` / `mehdiseta.tech`:
+     - `185.199.108.153`
+     - `185.199.109.153`
+     - `185.199.110.153`
+     - `185.199.111.153`
+   - Optional four `AAAA` records for `@`:
+     - `2606:50c0:8000::153`
+     - `2606:50c0:8001::153`
+     - `2606:50c0:8002::153`
+     - `2606:50c0:8003::153`
+   - One `CNAME` record for `www` pointing to `aghaSeyed.github.io`
+   - Remove any conflicting default or parking records for `@` and `www`.
+3. Wait for DNS propagation, then check with `dig mehdiseta.tech A` and `dig www.mehdiseta.tech CNAME`.
+4. In **Settings → Pages**, wait for the DNS check to pass, then enable **Enforce HTTPS** once GitHub issues the certificate.
+
+GitHub automatically redirects between `mehdiseta.tech` and `www.mehdiseta.tech` when both are configured.
